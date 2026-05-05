@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Estudiantes</title>
+</head>
+<body>
+
+<h2>Login</h2>
+<input type="text" id="usuario" placeholder="Usuario">
+<input type="password" id="password" placeholder="Contraseña">
+<button onclick="login()">Ingresar</button>
+
+<hr>
+
+<h2>Agregar Estudiante</h2>
+<input type="text" id="nombre" placeholder="Nombre">
+<input type="number" id="edad" placeholder="Edad">
+<button onclick="agregar()">Guardar</button>
+
+<script>
+const API = "http://localhost:3000";
+
+async function login() {
+  const usuario = document.getElementById('usuario').value;
+  const password = document.getElementById('password').value;
+
+  const res = await fetch(API + '/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ usuario, password })
+  });
+
+  if (res.ok) {
+    alert("Login correcto");
+  } else {
+    alert("Credenciales incorrectas");
+  }
+}
+
+async function agregar() {
+  const nombre = document.getElementById('nombre').value;
+  const edad = document.getElementById('edad').value;
+
+  const res = await fetch(API + '/estudiantes', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ nombre, edad })
+  });
+
+  const data = await res.json();
+  console.log(data);
+  alert("Estudiante agregado");
+}
+</script>
+
+</body>
+</html>
